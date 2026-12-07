@@ -1,0 +1,7 @@
+# User-specific and private files. Never commit these.
+config.yaml
+*.pdf
+*.csv
+*.xlsx
+local/
+.DS_Store

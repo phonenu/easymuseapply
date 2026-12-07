@@ -1,0 +1,69 @@
+# Easymuseapply config — copy this file to config.yaml and fill it in.
+# config.yaml is git-ignored. Never commit it, your CV, or your tracker sheet ID.
+
+# --- Search ---
+keywords:
+  - "Customer Success"
+  - "Client Success"
+  - "Account Management"
+  - "Customer Experience"
+location: "Singapore"
+date_posted: "Past Month"        # LinkedIn filter
+sort: "Newest first"
+
+# --- Schedule ---
+timezone: "Asia/Singapore"
+easy_apply_run_time: "08:00"     # morning run
+non_easy_apply_run_time: "17:00" # afternoon run (optional, delete if unused)
+easy_apply_daily_cap: 35         # LinkedIn's daily Easy Apply limit, do not exceed
+non_easy_apply_min: 10
+non_easy_apply_max: 20
+
+# --- Your profile (used to answer screening questions; only what is true) ---
+profile:
+  full_name: ""
+  email: ""                      # email for applications
+  phone: ""
+  location: ""
+  citizenship: ""                # e.g. "Singapore Citizen, no sponsorship needed"
+  availability: ""               # e.g. "Immediately available, no notice period"
+  expected_salary: ""            # e.g. "SGD 5,000/month"
+  linkedin_url: ""
+  website: ""                    # optional, delete if none
+  gender_voluntary: ""           # for voluntary disclosures only
+  languages: []                  # e.g. ["English Native", "Mandarin Native"]
+  education: ""                  # degree, major, university, years, GPA if you want it used
+  experience_summary: ""         # one line per role: employer, title, dates, 1-2 key facts
+  # Things the system must NEVER claim on your behalf (gaps, not claims):
+  never_claim: []
+  # Things the system must never mention anywhere (per-application boundaries):
+  never_mention: []
+
+# --- CV ---
+cv_file: ""                      # exact filename of the CV you uploaded to Muse
+
+# --- Tracker ---
+tracker_sheet_name: ""           # e.g. "LinkedIn Easy Apply Tracker - Your Name"
+tracker_tabs:
+  easy_apply: "Sheet1"
+  non_easy_apply: "Non-Easy Apply"
+tracker_columns:
+  - Date
+  - Company
+  - Role
+  - Job Link
+  - Job ID
+  - Location
+  - Posted
+  - Status
+  - Reason / Notes
+  - Confirmation
+  - "Example of what I don't want"   # column K: your running exclusion list
+
+# --- Always skip (in addition to column K) ---
+exclusions:
+  insurance_agent_roles: true    # insurance / financial advisory agent roles
+  generic_sales_marketing_mlm: true
+  column_k_categories: []        # e.g. ["IT", "Events", "Accounting/finance",
+                                 #       "Marketing", "Recruitment", "Engineering",
+                                 #       "Companies with no LinkedIn info"]
