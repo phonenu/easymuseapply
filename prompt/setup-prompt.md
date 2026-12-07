@@ -1,39 +1,44 @@
 # Daily LinkedIn Mass Easy Apply System — Setup Prompt
 
-Copy everything below the line and paste it into your Muse. Fill in the bracketed details in Section 1 first (or fill in `config.yaml` in this repo and point your Muse at it). Your Muse will set up the same daily system: it searches LinkedIn every morning, applies to new Easy Apply roles with your CV unchanged, and logs everything in a Google Sheet.
+Copy everything below the line and paste it into your Muse. **You do not fill
+anything in first.** Your Muse will ask you the setup questions in chat, in
+small batches (see `prompt/setup-questions.md` for the full question flow),
+write your `config.yaml` from your answers, show it back for confirmation, and
+then set everything up.
+
+If you would rather fill in a file yourself, copy `config.example.yaml` to
+`config.yaml`, fill it in, and point your Muse at it instead — same result.
+
+The question batches, so you know what is coming:
+
+- **Batch 1 — The basics:** full name, email, phone, location, citizenship /
+  work authorisation, availability, and uploading your CV (the only file the
+  system will ever attach, unchanged — your Muse reads education and
+  experience from it, so you won't type those out).
+- **Batch 2 — The search:** keywords in priority order, search location, daily
+  run time (default 08:00), daily cap (default 35, LinkedIn's limit).
+- **Batch 3 — Profile details:** expected salary, LinkedIn URL, website
+  (optional), languages, gender for voluntary questions only (optional),
+  anything to never claim, anything to never mention.
+- **Batch 4 — What to always skip:** insurance / financial advisory agent
+  roles, generic sales / marketing and MLM-like roles, and any role types you
+  never want (these go in tracker column K).
+- **Batch 5 — Address and confirmation:** whether your home address may be
+  shared on forms, whether you want the afternoon non-Easy Apply run too, then
+  a summary of everything to confirm or correct.
+
+Your Muse asks one batch per message, accepts `skip` for anything optional,
+and only writes `config.yaml` after you confirm the summary.
 
 ---
 
-## Section 1 — Your details (fill these in before pasting)
-
-- **Full name:** [Your full name]
-- **Email for applications:** [Your email]
-- **Phone:** [Your phone number]
-- **Location:** [Your city/country, e.g. Singapore]
-- **Citizenship / work authorisation:** [e.g. Singapore Citizen, no sponsorship needed]
-- **Availability:** [e.g. Immediately available, no notice period]
-- **Expected salary:** [e.g. SGD 5,000/month]
-- **LinkedIn profile URL:** [Your LinkedIn URL]
-- **Personal website / portfolio (if any):** [URL or delete]
-- **Gender (for voluntary disclosures only):** [Man / Woman / Prefer not to say]
-- **Languages:** [e.g. English Native, Mandarin Native]
-- **Education:** [Degree, major, university, years, GPA if you want it used]
-- **Experience summary (what's on your CV):** [List each role: employer, title, dates, 1-2 key facts each. Only claim what's on your CV.]
-- **Things to never claim:** [Gaps in your experience the system must not invent, e.g. a skill you don't have]
-- **Things to never mention:** [Anything off-limits for applications, e.g. a short tenure you want kept neutral]
-- **Job type you want:** [e.g. Customer Success, Data Analyst, Product Manager]
-- **Search keywords, in order:** [e.g. "Customer Success", "Client Success", "Account Management", "Customer Experience" — use as many as you need, in priority order]
-- **Search location:** [e.g. Singapore]
-- **Daily run time:** [e.g. 08:00 Asia/Singapore]
-- **Your CV file:** [Upload your CV to Muse and note the filename here — this is the ONLY file the system will ever attach, unchanged]
-
-## Section 2 — What to set up
+## What to set up
 
 Set up a daily scheduled job that runs at the time above and does the following, every day, until I ask you to stop it.
 
 ### The CV
 
-Use the CV file named in Section 1, unchanged, for every application. Do not customise it per role. Do not write a cover letter per role. Verify the filename before each submit.
+Use the CV file from your answers, unchanged, for every application. Do not customise it per role. Do not write a cover letter per role. Verify the filename before each submit.
 
 ### The tracker
 
@@ -51,7 +56,7 @@ Statuses are: Applied, Skipped, Already Applied.
 
 1. **Read the tracker first** (via the Google Sheets API) and column K, so nothing already Applied, Already Applied, or Skipped for a hard reason gets applied to again.
 
-2. **LinkedIn Jobs search, in order:** your keywords from Section 1, one search each. Filters for all: Location = your search location, Easy Apply only, Date Posted = Past Month, newest first. Do NOT re-apply to a job already applied to in an earlier search if it appears again in a later search.
+2. **LinkedIn Jobs search, in order:** your keywords from your answers, one search each. Filters for all: Location = your search location, Easy Apply only, Date Posted = Past Month, newest first. Do NOT re-apply to a job already applied to in an earlier search if it appears again in a later search.
 
 3. **Phase 1 — ID capture (do this first, before applying to anything).** LinkedIn's results list does not show Job IDs, so pull the full Job ID list for every listing in all searches, in page-range parts (e.g. pages 1-9, 10-18, 19-27), ID-only, one line per listing. Only listings with a captured Job ID may go on the Phase 2 allow-list. Listings seen by title/company only, without an ID, must NOT be applied to blind. If the captured ID count falls short of the listings seen, report both counts.
 
@@ -59,7 +64,7 @@ Statuses are: Applied, Skipped, Already Applied.
 
 5. **Phase 2 — apply.** Apply, in order, to up to **35 jobs per day** (LinkedIn's daily Easy Apply limit — do not try to exceed it), only to the Phase 2 allow-list of genuinely new Job IDs from Phase 1. Split across the day if LinkedIn rate-limits (HTTP 429) or shows a captcha — do not force through a captcha repeatedly; stop that batch and continue later if needed. If your Muse has a device browser (your phone's browser), that often clears blocks the cloud browser cannot.
 
-6. **Only apply if:** Easy Apply, in your search location, posted in the past month, still open, Apply button enabled, not already applied. If a screening question cannot be answered honestly from Section 1, skip that job — do NOT guess. If a form requires a cover letter, test, video, or paid step, skip it. If a role requires a visa or work pass you don't hold, skip it.
+6. **Only apply if:** Easy Apply, in your search location, posted in the past month, still open, Apply button enabled, not already applied. If a screening question cannot be answered honestly from your answers, skip that job — do NOT guess. If a form requires a cover letter, test, video, or paid step, skip it. If a role requires a visa or work pass you don't hold, skip it.
 
 7. **Log every job encountered** (applied, skipped, and already-applied) in the tracker, one row per job, with all 10 columns filled. Do NOT duplicate rows already in the sheet for the same Job ID — check Job ID first, including across the keyword searches in the same run.
 
@@ -73,7 +78,7 @@ Statuses are: Applied, Skipped, Already Applied.
 - Do NOT apply to a job that is already in the tracker as Applied, Already Applied, or Skipped for a hard reason.
 - If a run cannot complete (LinkedIn block, captcha, sign-in issue), update the sheet with what was done, send the short summary saying what stopped, and do not present an incomplete run as complete.
 
-## Section 3 — Roles to always skip
+## Roles to always skip
 
 Skip these entirely, even if the Easy Apply form has no screening questions. Log them as Skipped with the reason noted.
 
@@ -83,15 +88,15 @@ Skip these entirely, even if the Easy Apply form has no screening questions. Log
 
 3. **Your own column K flags.** Anything you add to column K of the tracker gets skipped in later runs. Reason: "Excluded per column K - [category]".
 
-## Section 4 — Setup steps (for your Muse to do now)
+## Setup steps (for your Muse to do now)
 
-1. Connect Google Sheets (use the Google account whose email matches the one in Section 1) and confirm the connection works.
-2. Create the tracker sheet from Section 2 with the exact columns, and give me the link.
+1. Connect Google Sheets (use the Google account whose email matches the one you gave) and confirm the connection works.
+2. Create the tracker sheet above with the exact columns, and give me the link.
 3. Confirm you can see my uploaded CV file and note its exact filename.
-4. Create the daily scheduled job at the time in Section 1, delivering its summary to this chat.
+4. Create the daily scheduled job at the time you chose, delivering its summary to this chat.
 5. Run the first search today and send the first short summary.
 
-## Section 5 — Notes for your Muse
+## Notes for your Muse
 
 - Report actual start times, and send an interim status update before I have to chase.
 - If LinkedIn shows an application as already submitted for a job not in the tracker, record it as Already Applied and ask me whether I applied to it myself.

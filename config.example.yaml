@@ -1,4 +1,8 @@
-# Easymuseapply config — copy this file to config.yaml and fill it in.
+# Easymuseapply config — the schema for your settings.
+# You normally never fill this in by hand: your Muse asks you the setup
+# questions in chat (see prompt/setup-questions.md) and writes config.yaml
+# for you. This file is the reference for every field, and the fallback if
+# you prefer to fill it in yourself: copy it to config.yaml and fill it in.
 # config.yaml is git-ignored. Never commit it, your CV, or your tracker sheet ID.
 
 # --- Search ---

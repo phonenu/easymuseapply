@@ -21,12 +21,11 @@ Two runs are included. The **morning Easy Apply run** is the core. The **afterno
 
 ## Quickstart
 
-1. **Copy `config.example.yaml` to `config.yaml`** and fill in your details: keywords, location, salary, profile, exclusions. This file is git-ignored, never commit it.
-2. **Paste `prompt/setup-prompt.md` into your Muse** (fill in the bracketed details in Section 1 first, or point it at your `config.yaml`).
-3. **Connect Google Sheets** in Muse, using the Google account you want the tracker on.
-4. **Upload your CV** to Muse. This is the only file the system will ever attach, unchanged.
-5. **Ask Muse to create the daily scheduled job** using `crons/daily-easy-apply.md` (and `crons/daily-non-easy-apply.md` if you want the second run).
-6. **First run:** Muse searches, applies, logs, and sends you a short summary. Check the sheet link it gives you.
+1. **Paste `prompt/setup-prompt.md` into your Muse.** It asks you the setup questions in chat, in small batches — name, email, keywords, salary, exclusions, and so on — then writes your `config.yaml` from your answers and shows it back for confirmation. (Prefer filling in a file yourself? Copy `config.example.yaml` to `config.yaml`, fill it in, and point your Muse at it. Same result.)
+2. **Connect Google Sheets** in Muse, using the Google account you want the tracker on.
+3. **Upload your CV** to Muse when it asks. This is the only file the system will ever attach, unchanged.
+4. **Ask Muse to create the daily scheduled job** using `crons/daily-easy-apply.md` (and `crons/daily-non-easy-apply.md` if you want the second run).
+5. **First run:** Muse searches, applies, logs, and sends you a short summary. Check the sheet link it gives you.
 
 ## What's inside
 
@@ -36,7 +35,8 @@ easymuseapply/
 ├── LICENSE
 ├── config.example.yaml          # fill in your details; copy to config.yaml (git-ignored)
 ├── prompt/
-│   └── setup-prompt.md          # copy-paste prompt: give it to your Muse to set everything up
+│   ├── setup-prompt.md          # copy-paste prompt: give it to your Muse to set everything up
+│   └── setup-questions.md       # the question flow Muse asks you in chat to build your config
 ├── skills/
 │   └── mass-easy-apply-tracker-safety/
 │       └── SKILL.md             # the tracker rules your Muse follows on every run
